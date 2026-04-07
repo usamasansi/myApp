@@ -12,10 +12,12 @@ class UserService
     /**
      * Get all users with their roles
      */
-    public function getAllUsersWithRoles()
-    {
-        return User::with('roles')->paginate(15);
-    }
+    // ✅ AFTER — load both upfront
+public function getUsersQuery()
+{
+    return User::with(['roles:id,name', 'permissions:id,name'])
+               ->select('users.*');
+}
 
     /**
      * Get all available roles
@@ -36,8 +38,14 @@ class UserService
             'password' => Hash::make($data['password']),
         ]);
 
-        if (!empty($data['roles'])) {
-            $user->syncRoles($data['roles']);
+        // ✅ SINGLE ROLE
+        if (!empty($data['role'])) {
+            $user->syncRoles([$data['role']]);
+        }
+
+        // ✅ MULTIPLE PERMISSIONS
+        if (!empty($data['permissions'])) {
+            $user->syncPermissions($data['permissions']);
         }
 
         return $user;
@@ -47,24 +55,30 @@ class UserService
      * Update an existing user
      */
     public function update(User $user, array $data): User
-    {
-        $updateData = [
-            'name' => $data['name'] ?? $user->name,
-            'email' => $data['email'] ?? $user->email,
-        ];
+{
+    $user->update([
+        'name' => $data['name'],
+        'email' => $data['email'],
+    ]);
 
-        if (!empty($data['password'])) {
-            $updateData['password'] = Hash::make($data['password']);
-        }
-
-        $user->update($updateData);
-
-        if (isset($data['roles'])) {
-            $user->syncRoles($data['roles']);
-        }
-
-        return $user;
+    if (!empty($data['password'])) {
+        $user->update([
+            'password' => Hash::make($data['password'])
+        ]);
     }
+
+    // ✅ SINGLE ROLE
+    if (!empty($data['role'])) {
+        $user->syncRoles([$data['role']]);
+    }
+
+    // ✅ MULTIPLE PERMISSIONS
+    if (isset($data['permissions'])) {
+        $user->syncPermissions($data['permissions']);
+    }
+
+    return $user;
+}
 
     /**
      * Update user roles only

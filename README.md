@@ -1,53 +1,220 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MyApp - Content Management & User Portal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern Laravel-based content management and user portal application built with role-based access control (RBAC), user management, and post publishing capabilities.
 
-## About Laravel
+## Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+MyApp is a full-featured web application designed to manage user accounts, content publishing, and role-based permissions. The application provides administrators and content creators with tools to manage users, create and publish posts, and control access through a comprehensive permission system.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Key Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **User Management**: Create, update, and manage user profiles with role assignment
+- **Post Management**: Create, edit, and publish content posts with permission-based access control
+- **Role-Based Access Control (RBAC)**: Fine-grained permission system for role and policy management
+- **Authentication System**: Secure user authentication and session management
+- **Admin Dashboard**: Comprehensive admin interface for system management
+- **Responsive Design**: Built with Bootstrap 5 and Tailwind CSS for modern UI/UX
 
-## Learning Laravel
+## Technology Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Framework**: Laravel 11.x
+- **Database**: MySQL/MariaDB
+- **Frontend**: Blade Templates, Bootstrap 5, Tailwind CSS, Vite
+- **Build Tools**: Vite, PostCSS
+- **Testing**: Pest PHP
+- **Package Manager**: Composer, NPM
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Project Structure
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+```
+app/
+├── Http/
+│   ├── Controllers/     # Application controllers
+│   └── Requests/        # Form request validation
+├── Models/
+│   ├── User.php         # User model
+│   └── Post.php         # Post model
+├── Policies/
+│   ├── UserPolicy.php   # User authorization policies
+│   └── PostPolicy.php   # Post authorization policies
+├── Repositories/
+│   ├── UserRepository.php # User data access layer
+│   └── Contracts/       # Repository interfaces
+├── Services/
+│   └── UserService.php  # User business logic
+└── Providers/
+    ├── AppServiceProvider.php
+    └── AuthServiceProvider.php
 
-## Agentic Development
+resources/
+├── views/               # Blade templates
+├── css/                 # Stylesheets
+└── js/                  # JavaScript files
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+database/
+├── migrations/          # Database schema files
+├── factories/           # Model factories for testing
+└── seeders/             # Database seeders
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+config/
+├── auth.php             # Authentication configuration
+├── permission.php       # Permission/Role configuration
+└── [other configs]
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Getting Started
 
-## Contributing
+### Prerequisites
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.2 or higher
+- Composer
+- Node.js & NPM
+- MySQL/MariaDB
 
-## Code of Conduct
+### Installation
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd myApp
+   ```
+
+2. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
+
+3. **Install JavaScript dependencies**
+   ```bash
+   npm install
+   ```
+
+4. **Create environment configuration**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+5. **Configure database**
+   - Update `.env` with your database credentials
+   - Run migrations:
+     ```bash
+     php artisan migrate
+     ```
+
+6. **Seed initial data** (optional)
+   ```bash
+   php artisan db:seed
+   ```
+
+7. **Build assets**
+   ```bash
+   npm run dev     # Development
+   npm run build   # Production
+   ```
+
+8. **Start development server**
+   ```bash
+   php artisan serve
+   ```
+
+## Database Schema
+
+### Users Table
+- ID, Email, Name, Password
+- Email verification
+- Timestamps
+
+### Posts Table
+- ID, User ID (author), Title, Content
+- Published status
+- Timestamps
+
+### Permissions & Roles
+- Spatie Permission system for RBAC
+- Role-based access control for users and posts
+- Policy-based authorization
+
+## Development Workflow
+
+### Running Tests
+```bash
+./vendor/bin/pest          # Run all tests
+./vendor/bin/pest --filter=TestName  # Run specific test
+```
+
+### Database Commands
+```bash
+php artisan migrate        # Run migrations
+php artisan migrate:fresh  # Reset database
+php artisan db:seed        # Seed database
+```
+
+### Asset Building
+```bash
+npm run dev                # Development mode with HMR
+npm run build              # Production build
+npm run watch              # Watch for changes
+```
+
+## API & Routes
+
+### Web Routes
+- `/` - Welcome page
+- `/dashboard` - Admin dashboard
+- `/admin/*` - Admin panel
+- `/auth/*` - Authentication routes
+- `/profile/*` - User profile management
+
+See [resources/views/](resources/views/) for route configurations in [routes/web.php](routes/web.php).
+
+## Stripe Sandbox Test Cards
+Use these cards with Stripe in test mode when validating checkout flows.
+
+- `4242 4242 4242 4242` — Payment succeeds ✅
+- `4000 0000 0000 0002` — Card declined ❌
+- `4000 0025 0000 3155` — Requires 3D Secure 🔐
+
+## Code Standards
+
+- Follow PSR-12 PHP coding standards
+- Use camelCase for variables and methods
+- Use snake_case for database columns
+- Implement repository pattern for data access
+- Use service classes for business logic
+- Write descriptive commit messages
+
+## Troubleshooting
+
+### Common Issues
+
+**Queue jobs not working**
+- Check `config/queue.php` configuration
+- Ensure queue driver is set correctly in `.env`
+
+**Permission denied errors**
+- Verify file permissions: `chmod -R 775 storage bootstrap/cache`
+
+**Database connection errors**
+- Check `.env` database credentials
+- Ensure MySQL service is running
+
+## Contributing Guidelines
+
+1. Create a feature branch from `main`
+2. Make your changes following code standards
+3. Write/update tests for new features
+4. Submit a pull request with detailed description
+
+## Support & Documentation
+
+- [Laravel Documentation](https://laravel.com/docs)
+- [Spatie Permission Package](https://spatie.be/docs/laravel-permission)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+## License
+
+This project is proprietary and confidential.
 
 ## Security Vulnerabilities
 

@@ -13,25 +13,50 @@
                     <p>{{ __("You're logged in!") }}</p>
 
                     @php
-                        // Retrieve the first role name assigned to the authenticated user
+                        // Get first assigned role
                         $role = auth()->user()->getRoleNames()->first();
                     @endphp
 
-                    @if(auth()->user()->hasRole('admin'))
-    <a href="{{ route('users.index') }}" style="color: blue;">
-        Go to User Management
-    </a>
-    @endif
-    @if(auth()->user()->hasRole('editor'))
-    <a href="{{ route('users.index') }}" style="color: blue;">
-        Go to editor Management
-    </a>
-    @endif
+                    {{-- ================= ROLE BASED (hasRole) ================= --}}
+
+                    @if (auth()->user()->hasRole('admin'))
+                        <a href="{{ route('users.index') }}" class="text-blue-600 block">
+                            Admin: User Management
+                        </a>
+                    @endif
+
+                    @if (auth()->user()->hasRole('editor'))
+                        <a href="{{ route('users.index') }}" class="text-green-600 block">
+                            Editor Panel
+                        </a>
+                    @endif
 
 
+                    {{-- ================= PERMISSION BASED (@can) ================= --}}
+
+                    @can('user.create')
+                        <a href="{{ route('users.index') }}" class="text-purple-600 block">
+                            Create Users (Permission)
+                        </a>
+                    @endcan
+
+                    @can('user.edit')
+                        <a href="{{ route('users.index') }}" class="text-purple-600 block">
+                            Edit Users (Permission)
+                        </a>
+                    @endcan
 
 
-                    @if($role)
+                    @can('user.delete')
+                        <a href="{{ route('users.index') }}" class="text-red-600 block">
+                            Delete Users (Permission)
+                        </a>
+                    @endcan
+
+
+                    {{-- ================= ROLE DISPLAY ================= --}}
+
+                    @if ($role)
                         <p class="mt-4">
                             {{ __("You're logged in as") }}
                             <strong class="text-green-600">{{ ucfirst($role) }}</strong>!

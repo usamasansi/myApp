@@ -30,7 +30,9 @@ class UpdateUserRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users,email,' . $userId],
             'password' => ['nullable', 'min:6', 'string'],
-            'roles' => ['sometimes', 'array'],
+            'role' => ['required', 'exists:roles,name'],
+'permissions' => ['nullable', 'array'],
+'permissions.*' => ['exists:permissions,name'],
         ];
     }
 }

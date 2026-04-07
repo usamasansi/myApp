@@ -28,11 +28,16 @@ class StoreUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required','string','max:255'],
-            'email' => ['required','email','unique:users,email'],
-            'password' => ['required','min:6'],
-            'roles' => ['required','array'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'password' => ['required', 'min:6'],
+
+            // ✅ ONLY ONE ROLE
+            'role' => ['required', 'exists:roles,name'],
+
+            // ✅ MULTIPLE PERMISSIONS
+            'permissions' => ['nullable', 'array'],
+            'permissions.*' => ['exists:permissions,name'],
         ];
     }
-
 }

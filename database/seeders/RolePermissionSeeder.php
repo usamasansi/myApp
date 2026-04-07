@@ -15,11 +15,7 @@ class RolePermissionSeeder extends Seeder
 
         // Define all permissions
         $permissions = [
-            // Post permissions
-            'view posts',
-            'create posts',
-            'edit posts',
-            'delete posts',
+
 
             // User management permissions
             'view users',
@@ -30,6 +26,11 @@ class RolePermissionSeeder extends Seeder
             // Role management permissions
             'manage roles',
             'manage permissions',
+
+            'user.view',
+            'user.create',
+            'user.edit',
+            'user.delete',
         ];
 
         // Create permissions
@@ -48,16 +49,14 @@ class RolePermissionSeeder extends Seeder
 
         // Editor can view, create, and edit posts, and view users
         $editor->syncPermissions([
-            'view posts',
-            'create posts',
-            'edit posts',
-            'view users',
+            'user.view',
+            'user.create',
         ]);
 
         // Viewer can only view posts and users
         $viewer->syncPermissions([
-            'view posts',
-            'view users',
+
+            'user.view',
         ]);
     }
 }
