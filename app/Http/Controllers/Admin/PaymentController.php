@@ -60,8 +60,8 @@ class PaymentController extends Controller
     public function checkout(CheckoutRequest $request)
     {
         $session = $this->paymentService->createCheckoutSession(
-            $request->validated(), // ← only validated data
-            Auth::id()
+            $request->validated(),
+            Auth::user()   // ← pass full user object for Stripe Customer
         );
 
         return redirect($session->url);
@@ -71,11 +71,11 @@ class PaymentController extends Controller
      * Handle successful payment return from Stripe
      */
     // — pass Auth::id()
-    public function success(Request $request)
+     public function success(Request $request)
     {
-        $payment = Payment::where('stripe_session_id', $request->session_id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+        $request->validate(['session_id' => 'required|string']);
+
+        $payment = $this->paymentService->handleSuccess($request->session_id);
 
         return view('admin.payments.success', compact('payment'));
     }
